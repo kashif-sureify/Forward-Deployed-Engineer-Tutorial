@@ -28,4 +28,4 @@ def parse_search_results(content: Any) -> list[dict[str, Any]]:
             return []
     if not isinstance(content, dict):
         return []
-    return [r for r in content.get("results", []) if isinstance(r, dict)]
+    return [r for r in (content.get("results") or []) if isinstance(r, dict)]

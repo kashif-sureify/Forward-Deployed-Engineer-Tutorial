@@ -34,6 +34,10 @@ def get_agent():
 
     Returns (agent, model name).
     """
+    # On Streamlit Community Cloud the API keys come from the app's Secrets
+    # settings. Parsing them also copies root-level values into os.environ, which
+    # is where load_config looks (locally it reads .env instead). No-op without one.
+    st.secrets.load_if_toml_exists()
     config = core_config.load_config()
     return core_agent.build_agent(config, system_prompt=SYSTEM_PROMPT), config["GEMINI_MODEL"]
 

@@ -2,10 +2,27 @@
 
 1. uv venv --python 3.11
 2. source .venv/bin/activate
-3. uv pip install -r requirements.txt
+3. uv pip install -r requirements-dev.txt   (app + notebooks + tests; `requirements.txt` is the app only)
 4. streamlit run main.py
 
 The app needs these keys in `.env`: `GEMINI_API_KEY`, `GEMINI_MODEL`, `TAVILY_API_KEY`, `WEATHER_API_KEY` (Weatherstack).
+
+## Deploy on Streamlit Community Cloud
+
+1. Go to [share.streamlit.io](https://share.streamlit.io), sign in with GitHub and click **Create app**, then **Deploy a public app from GitHub**.
+2. Repository `kashif-sureify/langchain-single-agent`, branch `main`, main file path `main.py`.
+3. Under **Advanced settings**, pick Python **3.11** and paste the secrets (TOML):
+
+   ```toml
+   GEMINI_API_KEY = "..."
+   GEMINI_MODEL = "gemini-3.5-flash-lite"
+   TAVILY_API_KEY = "..."
+   WEATHER_API_KEY = "..."
+   ```
+
+4. Click **Deploy**. Every push to `main` redeploys the app.
+
+Cloud only installs `requirements.txt`. The keys reach the app as environment variables, so no code change is needed between local and Cloud.
 
 ## Project layout
 

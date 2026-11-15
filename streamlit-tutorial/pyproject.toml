@@ -1,0 +1,19 @@
+[project]
+name = "streamlit-tutorial"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "kashif-sureify", email = "mdkashifraza.ansari@sureify.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.67.0",
+]
+
+[project.scripts]
+streamlit-tutorial = "streamlit_tutorial:main"
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13.0"]
+build-backend = "uv_build"
